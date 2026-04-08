@@ -46,11 +46,7 @@ console.log('🔄 Connecting to MongoDB...');
 
 async function connectDB() {
     try {
-        await mongoose.connect('mongodb://127.0.0.1:27017/fferg', {
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
-            serverSelectionTimeoutMS: 5000
-        });
+        await mongoose.connect('mongodb://127.0.0.1:27017/fferg');
         console.log('✅ Connected to MongoDB successfully');
         
         // Initialize seller after connection
@@ -904,7 +900,7 @@ app.get('/api/status', (req, res) => {
     
     res.json({
         server: 'running',
-        port: 3040,
+        port: 3030,
         database: {
             status: dbStatus[dbState] || 'unknown',
             connected: dbState === 1
